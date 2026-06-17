@@ -15,9 +15,11 @@ Do not start by summarizing unless the user explicitly asks for a direct summary
 
 ## Intake Workflow
 
-1. Obtain enough source material.
-   - If the user provides a link, document, audio, video, screenshot, or forwarded content, retrieve the original where possible.
-   - If access fails, say what is missing and still route based on visible metadata or user-provided fragments.
+1. Fetch source material before routing.
+   - For any external URL, social post, article, video, podcast, web page, Feishu document/minutes link, or forwarded link, use `fetch-skill` first to obtain the original text, transcript, clean Markdown, or structured content before making a routing judgment.
+   - Do not route from a title, preview card, URL slug, or user hunch when the original can be fetched.
+   - If the user provides a local attachment, screenshot, pasted transcript, or local file, read that source directly; use `fetch-skill` only when extra external retrieval is needed.
+   - If fetch fails or access is blocked, state what is missing, route from the available fragments, and mark the confidence as limited.
    - For long content, inspect the structure and representative sections before routing.
 
 2. Identify the content's true function.
@@ -35,6 +37,18 @@ Do not start by summarizing unless the user explicitly asks for a direct summary
    - `本人亲读`: User should personally read/watch/listen because the original experience matters.
 
 4. Produce the routing result before any deep processing.
+
+## Fetch Contract
+
+When content acquisition is required, the default sequence is:
+
+```text
+fetch-skill → source inspection → route decision → optional summary / actions
+```
+
+Use the fetched original as the evidence base for `亲读指数`, routing reasons, and recommended next output. For video or audio, prefer original transcript over platform description. For X/Twitter, long articles, YouTube, WeChat articles, and ordinary web pages, rely on `fetch-skill`'s URL-type detection and fallback chain.
+
+Only skip `fetch-skill` when the complete source has already been provided inside the conversation or as a local attachment.
 
 ## Routing Rubric
 

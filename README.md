@@ -16,7 +16,7 @@
 npx skills add quzhi-ai/content-intake-router
 ```
 
-[Why this skill exists](#why-this-skill-exists) · [How it works](#how-it-works) · [Use cases](#use-cases) · [Install](#install) · [Architecture](#architecture)
+[Why this skill exists](#why-this-skill-exists) · [Fetch first](#fetch-first-route-second) · [How it works](#how-it-works) · [Use cases](#use-cases) · [Install](#install) · [Architecture](#architecture)
 
 ---
 
@@ -36,11 +36,25 @@ The rule is simple:
 
 ---
 
+## Fetch First, Route Second
+
+This skill assumes a simple rule: **do not route from previews when the original can be fetched**.
+
+For external links, social posts, articles, videos, podcasts, web pages, Feishu documents, and forwarded URLs, use `fetch-skill` first to obtain the original text, transcript, clean Markdown, or structured content. Then use that source as the evidence base for the routing decision.
+
+```text
+fetch-skill → source inspection → route decision → optional summary / actions
+```
+
+Only skip fetching when the complete source has already been provided in the conversation or as a local attachment.
+
+---
+
 ## How It Works
 
 A five-step routing workflow:
 
-1. **Inspect the content** — article, video, transcript, screenshot, report, thread, or document.
+1. **Fetch and inspect the content** — article, video, transcript, screenshot, report, thread, or document.
 2. **Identify its function** — news, tutorial, framework, strategy, taste sample, project evidence, or values-shaping material.
 3. **Choose a route** — `AGENT_READ`, `CO_READ`, or `HUMAN_READ`.
 4. **Assign a personal reading score** — 0 to 5.
@@ -153,6 +167,10 @@ content-intake-router/
 ├── README.md
 ├── README.zh.md
 ├── LICENSE
+├── demos/
+│   └── donate/
+│       ├── wechat-pay.jpg
+│       └── alipay.jpg
 └── skill/
     └── content-intake-router/
         ├── SKILL.md
@@ -166,6 +184,28 @@ content-intake-router/
 | --- | --- |
 | `skill/content-intake-router/SKILL.md` | The actual routing workflow |
 | `skill/content-intake-router/agents/openai.yaml` | UI metadata for the skill |
+
+---
+
+## Support the Project
+
+If content-intake-router has been helpful, consider buying the author a coffee:
+
+| WeChat Pay | Alipay |
+|:---:|:---:|
+| <img src="demos/donate/wechat-pay.jpg" width="200"> | <img src="demos/donate/alipay.jpg" width="200"> |
+
+## Star History
+
+<p align="center">
+  <a href="https://star-history.com/#quzhi-ai/content-intake-router&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=quzhi-ai/content-intake-router&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=quzhi-ai/content-intake-router&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=quzhi-ai/content-intake-router&type=Date" width="600" />
+    </picture>
+  </a>
+</p>
 
 ---
 

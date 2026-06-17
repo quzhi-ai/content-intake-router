@@ -16,7 +16,7 @@
 npx skills add quzhi-ai/content-intake-router
 ```
 
-[为什么需要它](#为什么需要它) · [它怎么工作](#它怎么工作) · [三种路由](#三种路由) · [安装](#安装) · [项目结构](#项目结构)
+[为什么需要它](#为什么需要它) · [先-fetch-再路由](#先-fetch-再路由) · [它怎么工作](#它怎么工作) · [三种路由](#三种路由) · [安装](#安装) · [项目结构](#项目结构)
 
 ---
 
@@ -38,11 +38,25 @@ AI 让我们每天能处理更多信息，但也带来一个新问题：
 
 ---
 
+## 先 Fetch 再路由
+
+这个 Skill 默认遵守一条规则：**能抓到原文，就不要只看预览卡片做判断。**
+
+遇到外部链接、社交媒体帖子、文章、视频、播客、网页、飞书文档或转发链接时，先用 `fetch-skill` 获取原文、逐字稿、干净 Markdown 或结构化内容，再基于真实原文做路由判断。
+
+```text
+fetch-skill → 原文检查 → 路由判断 → 可选摘要 / 行动
+```
+
+只有当完整内容已经在对话里、附件里或本地文件里提供时，才可以跳过 fetch。
+
+---
+
 ## 它怎么工作
 
 五步路由流程：
 
-1. **读取内容**：文章、视频、播客、逐字稿、截图、报告、帖子、文档。
+1. **Fetch 并检查内容**：文章、视频、播客、逐字稿、截图、报告、帖子、文档。
 2. **判断内容功能**：新闻、教程、方法论、战略判断、审美样本、项目证据、价值观材料。
 3. **选择路由**：`AGENT代读`、`人机共读`、`本人亲读`。
 4. **给出亲读指数**：0-5 分。
@@ -175,6 +189,10 @@ content-intake-router/
 ├── README.md
 ├── README.zh.md
 ├── LICENSE
+├── demos/
+│   └── donate/
+│       ├── wechat-pay.jpg
+│       └── alipay.jpg
 └── skill/
     └── content-intake-router/
         ├── SKILL.md
@@ -188,6 +206,28 @@ content-intake-router/
 | --- | --- |
 | `skill/content-intake-router/SKILL.md` | Skill 的实际路由工作流 |
 | `skill/content-intake-router/agents/openai.yaml` | Skill 展示元数据 |
+
+---
+
+## 支持项目
+
+如果 content-intake-router 对你有帮助，欢迎请作者喝杯咖啡：
+
+| 微信支付 | 支付宝 |
+|:---:|:---:|
+| <img src="demos/donate/wechat-pay.jpg" width="200"> | <img src="demos/donate/alipay.jpg" width="200"> |
+
+## Star History
+
+<p align="center">
+  <a href="https://star-history.com/#quzhi-ai/content-intake-router&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=quzhi-ai/content-intake-router&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=quzhi-ai/content-intake-router&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=quzhi-ai/content-intake-router&type=Date" width="600" />
+    </picture>
+  </a>
+</p>
 
 ---
 

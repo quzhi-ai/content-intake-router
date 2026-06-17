@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.2.0
+
+Fetch-first routing update.
+
+- Add explicit `fetch-skill` contract before content routing.
+- Clarify that URL previews, titles, and hunches are not enough when the original can be fetched.
+- Add bilingual README sections for "Fetch first, route second".
+- Add support QR codes.
+- Add Star History chart for the GitHub repo.
+
 ## v0.1.0
 
 Initial release.
