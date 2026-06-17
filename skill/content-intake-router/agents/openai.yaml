@@ -1,0 +1,4 @@
+interface:
+  display_name: "内容输入路由"
+  short_description: "判断内容该由本人亲读、Agent 代读还是人机共读处理"
+  default_prompt: "Use $content-intake-router to decide whether I should personally read this content or let my agent process it."
